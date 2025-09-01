@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    :root {
+      --top: 50%;
+      --left: 50%;
+      --tamano: 80vmin; /* Use vmin for responsive sizing */
+      --grados: 45deg;
+      --rotacion: 0deg;
+      --color-impar: turquoise;
+      --color-par: yellow;
+      --color-borde: #000;
+      --color-flecha: black;
+      --color-centro: red;
+      --color-divisor: #449;
+    }
+
+    #triangulo {
+      position: absolute;
+      top: calc(var(--top) + var(--tamano)/30); 
+      left: calc(var(--left) + var(--tamano)/30);
+      width: 0; 
+      height: 0; 
+      border-left: calc(var(--tamano)/15) solid transparent;
+      border-right: calc(var(--tamano)/15) solid transparent;
+      border-bottom: calc(var(--tamano)/5) solid var(--color-flecha);
+      transform: translate(calc(var(--tamano)/2), calc(var(--tamano)/2)) translate(-435%, -340.5%);
+    }
+    #triangulo:after {
+      position: absolute;
+      width: calc(var(--tamano)/15); 
+      height: calc(var(--tamano)/15);
+      top: 100%; 
+      left: 0%;
+      transform: translate(-50%, 260%);
+      content: "";
+      background-color: var(--color-centro);
+      border-radius: 50%;
+      box-shadow: 0px 0px calc(var(--tamano)/20) black;
+    }
+
+    #ruleta {
+      position: absolute;
+      top: calc(var(--top) - var(--tamano)/2); 
+      left: calc(var(--left) - var(--tamano)/2);
+      width: var(--tamano); 
+      height: var(--tamano);
+      background-color: red;
+      border-radius: 50%;
+      border: calc(var(--tamano)/30) solid var(--color-borde);
+      will-change: transform; 
+      transition: transform 2s cubic-bezier(0,0,0.3,1); /* Fast transition for rapid spin */
+      transform: rotate(var(--rotacion));
+      box-shadow: 0px 0px calc(var(--tamano)/20) black;
+    }
+
+    #ruleta:after {
+      position: absolute;
+      width: calc(var(--tamano)/7.5); 
+      height: calc(var(--tamano)/7.5);
+      top: 50%; 
+      left: 50%;
+      transform: translate(-50%, -50%);
+      content: "";
+      background-color: var(--color-flecha);
+      border-radius: 50%;
+      box-shadow: 0px 0px calc(var(--tamano)/20) black;
+    }
+
+    #caras div {
+      position: absolute;
+      top: calc(var(--tamano)/2); 
+      left: calc(var(--tamano)/2);
+      width: calc(var(--tamano)/6); 
+      height: calc(var(--tamano)/6);
+      background-color: blueviolet;
+      border-radius: 50%; 
+      transform-origin: 0 0;
+      transform: rotate(calc(var(--grados) * var(--posicion))) translate(0, calc(-1 * var(--tamano) / 2.7)) translate(-50%, -50%);
+      font-size: calc(var(--tamano)/25); /* Responsive font size */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #divisores div {
+      position: absolute;
+      top: calc(var(--tamano)/2); 
+      left: calc(var(--tamano)/2);
+      width: calc(var(--tamano)/40); 
+      height: calc(var(--tamano)/2);
+      background-color: var(--color-divisor);
+      transform-origin: 0 0;
+      transform: rotate(calc(var(--grados) / 2 + var(--grados) * var(--posicion))) translate(-50%, -100%);
+    }
+
+    #sectores {
+      position: absolute;
+      width: var(--tamano); 
+      height: var(--tamano);
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    #sectores div {
+      position: absolute;
+      top: 0%; 
+      left: 50%;
+      width: calc(var(--tamano)/2); 
+      height: calc(var(--tamano)/2);
+      transform-origin: 0% 100%;
+      transform: rotate(calc(-90deg + var(--grados) / 2 + var(--grados) * var(--posicion))) skew(calc((90deg - var(--grados)) * -1));
+      font-size: calc(var(--tamano)/25); /* Responsive font size */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #sectores div::before {
+      position: absolute;
+      width: inherit; 
+      height: inherit;
+      border-radius: 0 100% 0 0;
+      background-image: linear-gradient(45deg, var(--color-impar), black);
+      content: "";
+      transform-origin: 0% 100%;
+      transform: skew(90deg - var(--grados));
+    }
+    #ruleta div:nth-child(even)::before {
+      background-image: linear-gradient(45deg, var(--color-par), black);
+    }
+
+    div:nth-child(1) {--posicion: 0}
+    div:nth-child(2) {--posicion: 1}
+    div:nth-child(3) {--posicion: 2}
+    div:nth-child(4) {--posicion: 3}
+    div:nth-child(5) {--posicion: 4}
+    div:nth-child(6) {--posicion: 5}
+    div:nth-child(7) {--posicion: 6}
+    div:nth-child(8) {--posicion: 7}
+
+    button {
+      position: absolute;
+      top: calc(var(--top) + var(--tamano)/1.5);
+      left: calc(var(--left) - 15vmin);
+      padding: 2vmin 4vmin;
+      font-size: 3vmin;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3);
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+
+    @media screen and (max-width: 600px) {
+      :root {
+        --tamano: 90vmin; /* Slightly larger on very small screens */
+      }
+      button {
+        top: calc(var(--top) + var(--tamano)/1.2);
+        left: calc(var(--left) - 12vmin);
+        padding: 2.5vmin 5vmin;
+        font-size: 3.5vmin;
+      }
+      #caras div {
+        font-size: calc(var(--tamano)/30); /* Smaller font for readability */
+      }
+      #sectores div {
+        font-size: calc(var(--tamano)/30);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="ruleta">
+    <div id="sectores">
+      <div>Lila (20.83%)</div>
+      <div>Morado (15.56%)</div>
+      <div>Azul claro (12.50%)</div>
+      <div>Rosa (11.11%)</div>
+      <div>Negro (16.94%)</div>
+      <div>Anzuelo (15.00%)</div>
+      <div></div>
+      <div></div>
+    </div>
+    <div id="divisores">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div id="caras">
+      <div>plata,p:0.07! 6.94%</div>
+      <div>Lila, p:021! 20.83%</div>
+      <div>Morado, p:0.06! 5.56%</div>
+      <div>Azul claro, p:0.13! 12.50%</div>
+      <div>Rosa palo, p:0.11! 11.11%</div>
+      <div>Azul fuerte, p:0.09! 9.17%</div>
+      <div>Rosa fuerte, p:0.18! 18.06%</div>
+      <div>Negro, p:0.16! 16.94%</div>
+    </div>
+  </div>
+  <div id="triangulo"></div>
+  <button id="spinButton">Girar Ruleta</button>
+  <script>
+    function spinRoulette() {
+      const options = [
+        "Lila, p:0.21! 20.83%",
+        "Morado, p:0.06! 5.56%",
+        "Azul claro, p:0.13! 12.50%",
+        "Rosa palo, p:0.11! 11.11%",
+        "Azul fuerte, p:0.09! 9.17%",
+        "Rosa fuerte, p:0.18! 18.06%",
+        "Negro, p:0.16! 16.94%"
+      ];
+      const randomIndex = Math.floor(Math.random() * options.length);
+      const fullRotations = Math.floor(Math.random() * 4) + 5; // Random 5 to 8 full rotations
+      const totalRotation = (360 * fullRotations + (randomIndex * 45 + 45)); // Offset to skip plata
+      document.getElementById('ruleta').style.setProperty('--rotacion', totalRotation + 'deg');
+    }
+
+    // Trigger spin only on button click
+    document.getElementById('spinButton').addEventListener('click', spinRoulette);
+  </script>
+</body>
+</html>
